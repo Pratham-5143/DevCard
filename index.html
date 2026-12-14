@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Discover developers and explore their public GitHub repositories with DevCard.">
+  <title>DevCard — Discover Developers. Explore Their Code.</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="DevCard home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Dev<span class="brand-accent">Card</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="api-status"><span class="status-dot" aria-hidden="true"></span> Public GitHub API</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE DEVELOPER DIRECTORY</p>
+        <h1 id="page-title">Discover developers.<br><span>Explore their code.</span></h1>
+        <p class="hero-copy">A closer look at the people building on GitHub. Search a username to explore their profile, projects, and favorite languages.</p>
+
+        <form class="search-form" id="search-form" novalidate>
+          <label class="sr-only" for="username-input">GitHub username</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <span class="input-prefix" aria-hidden="true">github.com/</span>
+          <input id="username-input" name="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter a username" maxlength="39" aria-describedby="search-help">
+          <button class="search-button" id="search-button" type="submit"><span>Explore profile</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </form>
+        <p class="search-help" id="search-help">Try a public GitHub username, like <button class="text-button example-user" type="button">octocat</button></p>
+        <div class="recent-row" id="recent-row" hidden>
+          <span class="recent-label">RECENT</span>
+          <div class="recent-chips" id="recent-chips" aria-label="Recent searches"></div>
+          <button class="clear-history" id="clear-history" type="button">Clear</button>
+        </div>
+        <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="dashboard" id="dashboard" aria-live="off" hidden>
+        <div class="loading-panel" id="loading-panel" hidden aria-label="Loading developer profile">
+          <span class="spinner" aria-hidden="true"></span><span>Looking up developer profile…</span>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content" hidden>
+          <section class="profile-card panel" aria-labelledby="profile-name">
+            <div class="profile-main">
+              <img class="avatar" id="profile-avatar" alt="" width="96" height="96">
+              <div class="profile-identity">
+                <p class="profile-kicker">GITHUB DEVELOPER</p>
+                <h2 id="profile-name"></h2>
+                <a class="username-link" id="profile-username" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <a class="outline-button profile-visit" id="profile-link" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="bio" id="profile-bio"></p>
+            <div class="profile-details" id="profile-details"></div>
+            <div class="profile-footer">
+              <span id="joined-date"></span>
+              <button class="copy-button" id="copy-link" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg> Copy profile link</button>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Developer statistics">
+            <article class="stat-card panel"><span class="stat-icon repos-icon" aria-hidden="true">⌘</span><span class="stat-label">PUBLIC REPOSITORIES</span><strong id="stat-repos">—</strong><span class="stat-note">on GitHub</span></article>
+            <article class="stat-card panel"><span class="stat-icon followers-icon" aria-hidden="true">◎</span><span class="stat-label">FOLLOWERS</span><strong id="stat-followers">—</strong><span class="stat-note">people following</span></article>
+            <article class="stat-card panel"><span class="stat-icon following-icon" aria-hidden="true">↗</span><span class="stat-label">FOLLOWING</span><strong id="stat-following">—</strong><span class="stat-note">developers followed</span></article>
+            <article class="stat-card panel"><span class="stat-icon stars-icon" aria-hidden="true">☆</span><span class="stat-label">TOTAL STARS</span><strong id="stat-stars">—</strong><span class="stat-note">across public repos</span></article>
+            <article class="stat-card panel"><span class="stat-icon forks-icon" aria-hidden="true">⑂</span><span class="stat-label">TOTAL FORKS</span><strong id="stat-forks">—</strong><span class="stat-note">across public repos</span></article>
+          </section>
+          <p class="partial-note" id="partial-note" role="status" hidden></p>
+
+          <section class="content-grid">
+            <section class="panel language-panel" aria-labelledby="language-heading">
+              <div class="section-heading">
+                <div><p class="section-kicker">LANGUAGE MIX</p><h2 id="language-heading">Primary Language Distribution by Repository</h2></div>
+              </div>
+              <p class="chart-description">Each repository counts once, by its primary detected language.</p>
+              <div class="language-content" id="language-content"></div>
+            </section>
+
+            <section class="panel repos-panel" aria-labelledby="repos-heading">
+              <div class="section-heading repos-heading">
+                <div><p class="section-kicker">FROM THE WORKBENCH</p><h2 id="repos-heading">Top repositories</h2></div>
+                <label class="sort-label" for="sort-select">Sort
+                  <select id="sort-select">
+                    <option value="stars">Most Stars</option>
+                    <option value="forks">Most Forks</option>
+                    <option value="updated">Recently Updated</option>
+                    <option value="name">Name A–Z</option>
+                  </select>
+                </label>
+              </div>
+              <div class="repo-grid" id="repo-grid"></div>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section class="empty-state" id="empty-state" aria-labelledby="empty-heading">
+        <div class="empty-illustration" aria-hidden="true"><span class="empty-bracket">&lt;</span><span class="empty-dot"></span><span class="empty-bracket">&gt;</span></div>
+        <h2 id="empty-heading">Your next developer discovery starts here.</h2>
+        <p>Search a GitHub username to see their public profile, repository highlights, and language mix.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><span class="footer-mark">&lt;/&gt;</span> DevCard <span class="footer-divider">·</span> Powered by GitHub REST API</span>
+      <span>Ascent Labs Internship <span class="footer-divider">·</span> Level 2 Task 2</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
